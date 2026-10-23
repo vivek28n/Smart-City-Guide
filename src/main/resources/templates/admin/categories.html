@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Categories')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="page-header py-4 bg-dark text-white">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <span class="badge bg-danger mb-1"><i class="bi bi-shield-lock me-1"></i> Admin Portal</span>
+      <h1 class="display-6 fw-bold mb-0">Category Management</h1>
+    </div>
+    <a th:href="@{/admin}" class="btn btn-outline-light rounded-pill btn-sm px-3">
+      <i class="bi bi-arrow-left me-1"></i> Dashboard
+    </a>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Category Form -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-plus-circle text-primary me-2"></i>Add Category</h5>
+        <form th:action="@{/admin/categories/save}" th:object="${newCategory}" method="post">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Category Name <span class="text-danger">*</span></label>
+            <input type="text" th:field="*{name}" class="form-control" placeholder="e.g. Wildlife & Safaris" required/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Bootstrap Icon Class</label>
+            <input type="text" th:field="*{icon}" class="form-control" placeholder="bi-compass"/>
+            <small class="text-muted">e.g. bi-bank2, bi-tree-fill, bi-bag-fill</small>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Color Class</label>
+            <select th:field="*{colorClass}" class="form-select">
+              <option value="primary">Primary (Blue)</option>
+              <option value="success">Success (Green)</option>
+              <option value="warning">Warning (Amber)</option>
+              <option value="danger">Danger (Red)</option>
+              <option value="info">Info (Teal)</option>
+              <option value="secondary">Secondary (Slate)</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-semibold">Description</label>
+            <textarea th:field="*{description}" class="form-control" rows="3" placeholder="Category purpose..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary rounded-pill w-100 py-2">
+            <i class="bi bi-check-lg me-1"></i> Save Category
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Category List -->
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold mb-4">Existing Categories (<span th:text="${#lists.size(categories)}">0</span>)</h5>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Category</th>
+                <th>Icon</th>
+                <th>Description</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="cat : ${categories}">
+                <td>
+                  <span class="badge" th:classappend="'bg-' + ${cat.colorClass ?: 'primary'}" th:text="${cat.name}">Name</span>
+                </td>
+                <td>
+                  <i class="bi fs-5" th:classappend="${cat.icon ?: 'bi-tag'}"></i>
+                  <small class="text-muted ms-1" th:text="${cat.icon}">bi-tag</small>
+                </td>
+                <td><small class="text-muted" th:text="${cat.description}">Description</small></td>
+                <td class="text-end">
+                  <form th:action="@{/admin/categories/delete/{id}(id=${cat.id})}" method="post" class="d-inline">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-circle" title="Delete" onclick="return confirm('Delete this category?')">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

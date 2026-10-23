@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Page Not Found')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container py-5 text-center my-5">
+  <div class="p-5 mx-auto bg-light rounded-4 shadow-sm" style="max-width: 600px;">
+    <div class="display-1 text-primary fw-bold mb-3">404</div>
+    <h3 class="fw-bold mb-3">Destination Not Found</h3>
+    <p class="text-secondary mb-4" th:text="${errorMessage ?: 'The city guide or attraction you are looking for does not exist or has been relocated.'}">
+      The requested page could not be located on our smart city map.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a th:href="@{/}" class="btn btn-primary rounded-pill px-4">
+        <i class="bi bi-house me-1"></i> Return Home
+      </a>
+      <a th:href="@{/places}" class="btn btn-outline-secondary rounded-pill px-4">
+        <i class="bi bi-compass me-1"></i> Explore Places
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

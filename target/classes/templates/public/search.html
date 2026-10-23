@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Search Results')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="page-header py-5 bg-dark text-white">
+  <div class="container text-center">
+    <h1 class="display-6 fw-bold mb-3">Search City Guides</h1>
+    <form th:action="@{/search}" method="get" class="mx-auto" style="max-width: 600px;">
+      <div class="input-group shadow-sm">
+        <input type="text" name="q" class="form-control form-control-lg border-0 px-4" 
+               placeholder="Search destinations, monuments, cities..." th:value="${query}" required/>
+        <button class="btn btn-primary px-4 fw-semibold" type="submit">
+          <i class="bi bi-search me-1"></i> Search
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div th:if="${query != null}">
+    <h4 class="fw-bold mb-4">
+      Search Results for: <span class="text-primary" th:text="'&quot;' + ${query} + '&quot;'">"query"</span>
+    </h4>
+
+    <div th:if="${#lists.isEmpty(cities)}" class="text-center py-5">
+      <i class="bi bi-geo-alt-fill text-muted display-1 mb-3"></i>
+      <h5>No cities found matching your search.</h5>
+      <p class="text-muted">Try searching for "Delhi", "Mumbai", or "Jaipur".</p>
+      <a th:href="@{/cities}" class="btn btn-outline-primary rounded-pill px-4 mt-2">View All Cities</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cities)}" class="row g-4">
+      <div th:each="city : ${cities}" class="col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden card-hover">
+          <img th:src="${city.imageUrl}" class="card-img-top" th:alt="${city.name}" style="height: 220px; object-fit: cover;"/>
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-primary-subtle text-primary fw-medium" th:text="${city.state + ', ' + city.country}">Delhi, India</span>
+              <small class="text-muted"><i class="bi bi-calendar3"></i> <span th:text="${city.bestTimeToVisit}">Oct-Mar</span></small>
+            </div>
+            <h5 class="card-title fw-bold" th:text="${city.name}">City Name</h5>
+            <p class="card-text text-secondary small flex-grow-1" th:text="${#strings.abbreviate(city.description, 130)}">
+              Description of the city...
+            </p>
+            <a th:href="@{/cities/{id}(id=${city.id})}" class="btn btn-outline-primary rounded-pill w-100 mt-3">
+              Explore City Guide <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

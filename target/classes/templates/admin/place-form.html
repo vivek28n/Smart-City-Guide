@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${place.id != null ? 'Edit Place' : 'New Place'})}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="page-header py-4 bg-dark text-white">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <span class="badge bg-danger mb-1">Admin Portal</span>
+      <h1 class="display-6 fw-bold mb-0" th:text="${place.id != null ? 'Edit Attraction' : 'Add New Attraction'}">Place Form</h1>
+    </div>
+    <a th:href="@{/admin/places}" class="btn btn-outline-light rounded-pill btn-sm px-3">
+      <i class="bi bi-arrow-left me-1"></i> Back to Places
+    </a>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5">
+        <form th:action="@{/admin/places/save}" th:object="${place}" method="post">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+          <input type="hidden" th:field="*{id}"/>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-8">
+              <label class="form-label fw-semibold">Attraction Name <span class="text-danger">*</span></label>
+              <input type="text" th:field="*{name}" class="form-control" placeholder="e.g. Lotus Temple" required/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Destination City <span class="text-danger">*</span></label>
+              <select name="cityId" class="form-select" required>
+                <option value="">-- Select City --</option>
+                <option th:each="c : ${cities}" th:value="${c.id}" th:text="${c.name}"
+                        th:selected="${place.city != null && place.city.id == c.id}"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Category</label>
+              <select name="categoryId" class="form-select">
+                <option value="">-- Select Category --</option>
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"
+                        th:selected="${place.category != null && place.category.id == cat.id}"></option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Image URL</label>
+              <input type="url" th:field="*{imageUrl}" class="form-control" placeholder="https://images.unsplash.com/..."/>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Address</label>
+            <input type="text" th:field="*{address}" class="form-control" placeholder="Street, area, postal code..."/>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Latitude</label>
+              <input type="number" step="any" th:field="*{latitude}" class="form-control" placeholder="28.5535"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Longitude</label>
+              <input type="number" step="any" th:field="*{longitude}" class="form-control" placeholder="77.2588"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Recommended Duration</label>
+              <input type="text" th:field="*{duration}" class="form-control" placeholder="e.g. 2-3 hours"/>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Opening Hours</label>
+              <input type="text" th:field="*{openingHours}" class="form-control" placeholder="9:00 AM - 6:00 PM"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Entry Fee</label>
+              <input type="text" th:field="*{entryFee}" class="form-control" placeholder="Free / ₹50"/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-semibold">Estimated Budget Cost (₹)</label>
+              <input type="number" step="10" th:field="*{estimatedCost}" class="form-control" placeholder="300"/>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Description</label>
+            <textarea th:field="*{description}" class="form-control" rows="4" placeholder="Detailed background, history, visiting notes..."></textarea>
+          </div>
+
+          <div class="d-flex gap-4 mb-4">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" th:field="*{featured}" id="featuredCheck"/>
+              <label class="form-check-label fw-semibold" for="featuredCheck">Feature on Homepage</label>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" th:field="*{active}" checked id="activeCheck"/>
+              <label class="form-check-label fw-semibold" for="activeCheck">Active & Discoverable</label>
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-4">
+              <i class="bi bi-check-lg me-1"></i> Save Attraction
+            </button>
+            <a th:href="@{/admin/places}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

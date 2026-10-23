@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${city.name})}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<!-- City Banner -->
+<div style="position:relative;height:420px;overflow:hidden;">
+  <img th:src="${city.bannerImageUrl ?: city.imageUrl}" th:alt="${city.name}"
+       onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1400&q=60'"
+       style="width:100%;height:100%;object-fit:cover;"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 50%,transparent 100%);"></div>
+  <div class="container position-relative h-100 d-flex align-items-end pb-4">
+    <div>
+      <nav class="breadcrumb-scg" style="color:rgba(255,255,255,.7);">
+        <a th:href="@{/}" style="color:var(--accent);">Home</a><span style="color:rgba(255,255,255,.5);">›</span>
+        <a th:href="@{/cities}" style="color:var(--accent);">Cities</a><span style="color:rgba(255,255,255,.5);">›</span>
+        <span style="color:#fff;" th:text="${city.name}"></span>
+      </nav>
+      <h1 style="font-family:'Playfair Display',serif;color:#fff;font-size:2.5rem;font-weight:700;" th:text="${city.name}">City</h1>
+      <p style="color:rgba(255,255,255,.8);">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span th:text="${city.state + ', ' + city.country}">State, India</span>
+        <span th:if="${city.bestTimeToVisit}" class="ms-3 badge-scg badge-accent">
+          <i class="bi bi-calendar-check"></i> Best time: <span th:text="${city.bestTimeToVisit}"></span>
+        </span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:-2rem;position:relative;z-index:10;">
+  <div th:replace="~{fragments/layout :: alerts}"></div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Main Content -->
+      <div class="col-lg-8">
+        <div class="form-card mb-4">
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem;">About <span th:text="${city.name}"></span></h3>
+          <p style="line-height:1.8;color:var(--text-secondary);" th:text="${city.description}">Description</p>
+          <div class="mt-3 d-flex gap-2 flex-wrap" th:if="${city.highlights}">
+            <span class="badge-scg badge-primary" th:each="h : ${#strings.arraySplit(city.highlights, ',')}">
+              <i class="bi bi-pin-map"></i>
+              <span th:text="${h.trim()}"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Featured Places -->
+        <h3 class="mb-3" style="font-family:'Playfair Display',serif;">Top Attractions</h3>
+        <div class="row g-3 fade-in-children">
+          <div class="col-sm-6" th:each="place : ${featuredPlaces}">
+            <div class="place-card">
+              <div class="place-card-img">
+                <img th:src="${place.imageUrl}" th:alt="${place.name}"
+                     onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=60'"/>
+                <span class="place-card-cat" th:text="${place.category?.name ?: 'Attraction'}"></span>
+              </div>
+              <div class="place-card-body">
+                <h5 class="place-card-title" th:text="${place.name}">Place</h5>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="star-rating">★</span>
+                  <span class="rating-value" th:text="${place.averageRating}">4.5</span>
+                </div>
+                <div class="place-card-footer">
+                  <span class="place-cost" th:if="${place.estimatedCost}">Est. <strong th:text="'₹' + ${place.estimatedCost}">₹500</strong></span>
+                  <a th:href="@{/places/{id}(id=${place.id})}" class="btn-accent-scg" style="font-size:.82rem;padding:.4rem 1rem;">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div th:if="${#lists.isEmpty(featuredPlaces)}" class="col-12">
+            <div class="empty-state">
+              <div class="empty-state-icon">📍</div>
+              <h4>No Featured Places Yet</h4>
+              <p><a th:href="@{/places(cityId=${city.id})}">Browse all places in <span th:text="${city.name}"></span></a></p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <a th:href="@{/places(cityId=${city.id})}" class="btn-primary-scg">
+            <i class="bi bi-compass"></i> Explore All Places in <span th:text="${city.name}"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <!-- Quick Info -->
+        <div class="form-card mb-4">
+          <h5 class="fw-700 mb-3">Quick Info</h5>
+          <div class="d-flex flex-column gap-2" style="font-size:.9rem;">
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-geo me-2"></i>State</span>
+              <strong th:text="${city.state}">Delhi</strong>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted"><i class="bi bi-globe me-2"></i>Country</span>
+              <strong th:text="${city.country}">India</strong>
+            </div>
+            <div class="d-flex justify-content-between" th:if="${city.bestTimeToVisit}">
+              <span class="text-muted"><i class="bi bi-sun me-2"></i>Best Time</span>
+              <strong th:text="${city.bestTimeToVisit}">Oct–Mar</strong>
+            </div>
+            <div class="d-flex justify-content-between" th:if="${city.latitude}">
+              <span class="text-muted"><i class="bi bi-crosshair me-2"></i>Coordinates</span>
+              <strong th:text="${#numbers.formatDecimal(city.latitude,1,4)} + ', ' + ${#numbers.formatDecimal(city.longitude,1,4)}"></strong>
+            </div>
+          </div>
+          <hr class="my-3"/>
+          <div class="d-flex flex-column gap-2">
+            <a th:href="@{/places(cityId=${city.id})}" class="btn-primary-scg justify-content-center">
+              <i class="bi bi-compass"></i> Explore Places
+            </a>
+            <a th:href="@{/trips/new(cityId=${city.id})}" class="btn-outline-scg justify-content-center">
+              <i class="bi bi-calendar-plus"></i> Plan a Trip
+            </a>
+          </div>
+        </div>
+
+        <!-- Mini Map -->
+        <div class="form-card" th:if="${city.latitude}">
+          <h5 class="fw-700 mb-3">Location</h5>
+          <div id="cityMap" style="height:220px;border-radius:var(--radius-md);"></div>
+          <div class="mt-2 d-flex gap-2">
+            <a th:href="'https://www.google.com/maps?q=' + ${city.latitude} + ',' + ${city.longitude}"
+               target="_blank" class="btn-outline-scg" style="font-size:.82rem;padding:.4rem 1rem;flex:1;justify-content:center;">
+              <i class="bi bi-map-fill"></i> Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+<script th:if="${city.latitude}">
+  var map = L.map('cityMap').setView([[(${city.latitude})], [(${city.longitude})]], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors', maxZoom: 18
+  }).addTo(map);
+  L.marker([(${city.latitude}), (${city.longitude})])
+    .addTo(map)
+    .bindPopup('<strong>' + '[(${city.name})]' + '</strong>')
+    .openPopup();
+</script>
+</body>
+</html>

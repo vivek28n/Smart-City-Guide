@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<!-- ── Hero ──────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge">
+          <i class="bi bi-stars"></i> India's Smartest City Guide
+        </div>
+        <h1 class="hero-title">
+          Discover Your Next<br><span class="highlight">Great Adventure</span>
+        </h1>
+        <p class="hero-subtitle">Explore iconic landmarks, hidden gems, local restaurants and cultural experiences across India's most vibrant cities.</p>
+
+        <!-- Search Box -->
+        <form th:action="@{/search}" method="get">
+          <div class="hero-search-box">
+            <i class="bi bi-search" style="color:var(--text-muted);font-size:1.1rem;"></i>
+            <input type="text" name="q" placeholder="Search cities, places, attractions…" autocomplete="off"/>
+            <button type="submit" class="btn-search-hero">
+              <i class="bi bi-arrow-right me-1"></i> Explore
+            </button>
+          </div>
+        </form>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value" th:text="${cityCount} + '+'">3+</div>
+            <div class="hero-stat-label">Cities</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" th:text="${placeCount} + '+'">50+</div>
+            <div class="hero-stat-label">Places</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">Free</div>
+            <div class="hero-stat-label">Entry</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Flash Alerts ─────────────────────────────────────── -->
+<div class="container mt-4" th:replace="~{fragments/layout :: alerts}"></div>
+
+<!-- ── Featured Cities ──────────────────────────────────── -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-badge">Destinations</div>
+      <h2 class="section-title">Explore India's Best Cities</h2>
+      <p class="section-subtitle">From the Mughal splendour of Delhi to the financial pulse of Mumbai — find your perfect city.</p>
+    </div>
+    <div class="row g-4 fade-in-children">
+      <div class="col-md-6 col-lg-4" th:each="city : ${featuredCities}">
+        <a th:href="@{/cities/{id}(id=${city.id})}" class="city-card">
+          <div class="city-card-img-wrap">
+            <img th:src="${city.imageUrl}" th:alt="${city.name}"
+                 onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=60'"/>
+            <div class="city-card-overlay"></div>
+            <span class="city-card-badge" th:text="${city.country}">India</span>
+          </div>
+          <div class="city-card-body">
+            <h3 class="city-card-title" th:text="${city.name}">City Name</h3>
+            <p class="city-card-meta">
+              <i class="bi bi-geo-alt-fill text-accent"></i>
+              <span th:text="${city.state + ', ' + city.country}">State, Country</span>
+            </p>
+            <p class="city-card-desc" th:text="${city.description}">Description</p>
+          </div>
+        </a>
+      </div>
+      <!-- Empty state -->
+      <div th:if="${#lists.isEmpty(featuredCities)}" class="col-12">
+        <div class="empty-state">
+          <div class="empty-state-icon">🏙️</div>
+          <h4>No Cities Yet</h4>
+          <p>Cities will appear here once added by an administrator.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a th:href="@{/cities}" class="btn-outline-scg">
+        View All Cities <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Featured Places ──────────────────────────────────── -->
+<section class="section" style="background:var(--surface);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-badge">Top Picks</div>
+      <h2 class="section-title">Handpicked Experiences</h2>
+      <p class="section-subtitle">Our curated selection of must-visit places across India's iconic destinations.</p>
+    </div>
+    <div class="row g-4 fade-in-children">
+      <div class="col-sm-6 col-lg-3" th:each="place : ${featuredPlaces}">
+        <div class="place-card">
+          <div class="place-card-img">
+            <img th:src="${place.imageUrl}" th:alt="${place.name}"
+                 onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=60'"/>
+            <span class="place-card-cat" th:text="${place.category?.name ?: 'Attraction'}">Category</span>
+          </div>
+          <div class="place-card-body">
+            <h4 class="place-card-title" th:text="${place.name}">Place Name</h4>
+            <p class="place-card-loc">
+              <i class="bi bi-geo-alt"></i>
+              <span th:text="${place.city.name}">City</span>
+            </p>
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-value" th:text="${place.averageRating}">4.5</span>
+              <span class="rating-count" th:text="'(' + ${place.reviewCount} + ')'"></span>
+            </div>
+            <div class="place-card-footer">
+              <span class="place-cost">Est. <strong th:text="'₹' + ${place.estimatedCost}">₹500</strong></span>
+              <a th:href="@{/places/{id}(id=${place.id})}" class="btn-accent-scg" style="font-size:.82rem;padding:.4rem 1rem;">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a th:href="@{/places}" class="btn-primary-scg">
+        <i class="bi bi-compass"></i> Explore All Places
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Why Use Section ──────────────────────────────────── -->
+<section class="section bg-white">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-badge">Features</div>
+      <h2 class="section-title">Everything You Need to Plan</h2>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">🗺️</div>
+        <h5 class="fw-700">Interactive Maps</h5>
+        <p class="text-muted" style="font-size:.9rem;">Explore places on Leaflet-powered maps with real coordinates.</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">📅</div>
+        <h5 class="fw-700">Trip Planner</h5>
+        <p class="text-muted" style="font-size:.9rem;">Build day-by-day itineraries with budget tracking and alerts.</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">❤️</div>
+        <h5 class="fw-700">Favourites</h5>
+        <p class="text-muted" style="font-size:.9rem;">Save your favourite places to revisit and share.</p>
+      </div>
+      <div class="col-md-3">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">⭐</div>
+        <h5 class="fw-700">Reviews</h5>
+        <p class="text-muted" style="font-size:.9rem;">Real community reviews and ratings for every place.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

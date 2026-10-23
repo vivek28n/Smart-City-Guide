@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About SmartCity Guide')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: alerts}"></div>
+
+<div class="page-header py-5 bg-dark text-white text-center">
+  <div class="container">
+    <span class="badge bg-primary px-3 py-2 mb-2">Project Architecture & Overview</span>
+    <h1 class="display-5 fw-bold">About SmartCity Guide</h1>
+    <p class="lead text-white-50 mx-auto" style="max-width: 700px;">
+      An enterprise-grade Advanced Java Full-Stack Web Application for intelligent urban tourism, itinerary curation, and smart city services.
+    </p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-5 align-items-center mb-5">
+    <div class="col-lg-6">
+      <h3 class="fw-bold mb-3 text-primary">Mission & Innovation</h3>
+      <p class="text-secondary leading-relaxed">
+        SmartCity Guide bridges the gap between urban exploration and modern smart tourism. Designed from the ground up using enterprise Java architectural patterns, the platform allows citizens and tourists to discover landmarks, review attractions, calculate travel budgets, and build custom multi-day travel itineraries.
+      </p>
+      <div class="row g-3 mt-2">
+        <div class="col-sm-6">
+          <div class="border rounded-4 p-3 shadow-sm bg-light">
+            <h5 class="fw-bold mb-1"><i class="bi bi-shield-check text-success me-1"></i> Spring Security 6</h5>
+            <small class="text-muted">BCrypt hashing, role-based access control, CSRF defense, and session persistence.</small>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-4 p-3 shadow-sm bg-light">
+            <h5 class="fw-bold mb-1"><i class="bi bi-diagram-3 text-info me-1"></i> Clean Layered Architecture</h5>
+            <small class="text-muted">Controller &rarr; Service &rarr; Repository pattern with DTO validations.</small>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-4 p-3 shadow-sm bg-light">
+            <h5 class="fw-bold mb-1"><i class="bi bi-map-fill text-danger me-1"></i> Interactive Geospatial Maps</h5>
+            <small class="text-muted">Integrated Leaflet OpenStreetMap pinning for places and emergency facilities.</small>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="border rounded-4 p-3 shadow-sm bg-light">
+            <h5 class="fw-bold mb-1"><i class="bi bi-calculator text-warning me-1"></i> Smart Trip Planner</h5>
+            <small class="text-muted">Multi-day itinerary scheduling with automated budget tracking & expense calculations.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-primary text-white p-4">
+        <h4 class="fw-bold mb-4"><i class="bi bi-code-square me-2"></i>Technology Stack Details</h4>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li class="d-flex align-items-start gap-3">
+            <i class="bi bi-check-circle-fill fs-5 text-warning"></i>
+            <div>
+              <strong>Java 17 & Spring Boot 3.2:</strong> Modern LTS runtime with declarative Spring Data JPA, Hibernate ORM, and Spring Validation.
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-3">
+            <i class="bi bi-check-circle-fill fs-5 text-warning"></i>
+            <div>
+              <strong>Database & ORM:</strong> MySQL / H2 relational storage with automated schema creation, foreign key constraints, and seed data.
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-3">
+            <i class="bi bi-check-circle-fill fs-5 text-warning"></i>
+            <div>
+              <strong>Server-Side Rendering:</strong> Thymeleaf 3 engine with dialect security extensions and modular reusable fragments.
+            </div>
+          </li>
+          <li class="d-flex align-items-start gap-3">
+            <i class="bi bi-check-circle-fill fs-5 text-warning"></i>
+            <div>
+              <strong>UI/UX:</strong> Custom responsive CSS design system with Bootstrap 5 components and Bootstrap Icons.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-light">
+    <h4 class="fw-bold mb-2">Developed for Advanced Java Full-Stack Academic Viva & Demonstration</h4>
+    <p class="text-muted mb-0">Complete production-ready code with REST and MVC controllers, comprehensive error boundaries, and admin controls.</p>
+  </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
